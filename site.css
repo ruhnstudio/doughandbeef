@@ -1,0 +1,1295 @@
+@font-face{font-family:"Montserrat";src:url(font/montserrat.woff2) format("woff2");font-weight:800 900;font-display:swap}
+@font-face{font-family:"Onest";src:url(font/onest.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Caveat Brush";src:url(font/caveat-brush-tam.woff2) format("woff2");font-weight:400;font-display:swap}
+
+:root{
+  --tur:#EC6502;
+  --tur-koyu:#C95100;
+  --tur-yazi:#B34A00;
+  --yes:#00963F;
+  --lac:#123440;
+  --komur:#141210;
+  --komur2:#1E1B18;
+  --krem:#FFF8EC;
+  --krem2:#F6ECDA;
+  --ic:1280px;
+  --kenar:clamp(18px,4.5vw,56px);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --vitrin-bg:#EC6502;
+  --vitrin-metin:#FFF8EC;
+  --vitrin-vurgu:#123440;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{
+  -webkit-text-size-adjust:100%;
+  scroll-padding-top:80px;
+  background:var(--krem);
+  overflow-x:clip;
+}
+body{
+  margin:0;
+  background:var(--krem);
+  color:var(--lac);
+  font:400 17px/1.55 "Onest",system-ui,sans-serif;
+  font-kerning:normal;
+  overflow-x:clip;
+  max-width:100%;
+  -webkit-font-smoothing:antialiased;
+}
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:90;
+  opacity:.028;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif;font-weight:900;letter-spacing:-.04em;line-height:.88;margin:0}
+p{margin:0}
+
+.ic{max-width:var(--ic);margin:0 auto;padding:0 var(--kenar)}
+.gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.atla{position:absolute;left:-999px;top:8px;background:var(--lac);color:var(--krem);padding:10px 16px;border-radius:999px;z-index:999;font-weight:700;text-decoration:none}
+.atla:focus{left:12px}
+:focus-visible{outline:3px solid var(--lac);outline-offset:3px}
+.sahne-kur :focus-visible,.sahne-damga :focus-visible,.sahne-mutfak :focus-visible,.sahne-vitrin :focus-visible,.alt :focus-visible{outline-color:var(--krem)}
+
+.marker{
+  font-family:"Caveat Brush",cursive;
+  font-weight:400;
+  letter-spacing:0;
+  line-height:1;
+  display:inline-block;
+  transform:rotate(-3.5deg);
+  transform-origin:left center;
+}
+.m-lac{color:var(--lac)}
+.m-yes{color:var(--yes)}
+.m-tur{color:var(--tur)}
+.m-krem{color:var(--krem)}
+.ik{width:19px;height:19px;flex:none}
+.ucgen{width:.9em;height:.9em;flex:none}
+.dalga{display:block;height:auto}
+
+/* düğmeler */
+.dg{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  min-height:54px;
+  padding:0 28px;
+  border-radius:999px;
+  font:800 16px/1 "Montserrat",sans-serif;
+  letter-spacing:-.015em;
+  text-decoration:none;
+  border:2px solid transparent;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:transform .35s var(--ease),background-color .3s ease,color .3s ease,box-shadow .35s var(--ease);
+}
+.dg:hover{transform:translateY(-2px) scale(1.02)}
+.dg:active{transform:scale(.98)}
+.dg-tur{background:var(--tur);color:var(--krem)}
+.dg-lac{background:var(--lac);color:var(--krem);box-shadow:0 12px 28px rgba(18,52,64,.22)}
+.dg-lac:hover{box-shadow:0 18px 36px rgba(18,52,64,.3)}
+.dg-krem{background:var(--krem);color:var(--lac);box-shadow:0 10px 24px rgba(18,52,64,.14)}
+.dg-cizgi{border-color:currentColor;background:transparent}
+
+.bag-ikincil{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-height:48px;
+  padding:0 8px;
+  font:700 15px/1 "Onest",sans-serif;
+  text-decoration:underline;
+  text-underline-offset:6px;
+  text-decoration-thickness:2px;
+  opacity:.92;
+  transition:opacity .2s ease,transform .25s var(--ease);
+}
+.bag-ikincil:hover{opacity:1;transform:translateX(3px)}
+
+/* üst çubuk */
+.ust{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(255,248,236,.88);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(18,52,64,.09);
+  transition:background-color .3s ease;
+}
+.ust .ic{display:flex;align-items:center;gap:24px;min-height:68px}
+.logo{display:inline-flex;align-items:center;min-height:44px}
+.logo img{width:auto;height:38px}
+@media(max-width:420px){.logo img{height:32px}}
+.ust nav{display:none;gap:28px;margin-left:auto;font-weight:700;font-size:15px}
+.ust nav a{text-decoration:none;position:relative;padding:6px 0}
+.ust nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--tur);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.ust nav a:hover::after{transform:scaleX(1)}
+.ust-eylem{margin-left:auto;font:800 14px/1 "Montserrat",sans-serif;text-decoration:none;color:var(--lac);padding:10px 16px;border-radius:999px;border:2px solid rgba(18,52,64,.55);min-height:44px;display:inline-flex;align-items:center;transition:background-color .25s ease,color .25s ease,border-color .25s ease}
+.ust-eylem:hover{background:var(--lac);color:var(--krem);border-color:var(--lac)}
+@media(min-width:900px){
+  .ust nav{display:flex}
+  .ust-eylem{margin-left:8px}
+}
+
+/* 1. SİNEMATİK KAHRAMAN SAHNESİ */
+.sahne-kanca{
+  position:relative;
+  background:var(--tur);
+  color:var(--krem);
+  overflow:hidden;
+  min-height:min(calc(100svh - 68px), 860px);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.sahne-kanca::before{
+  content:"";
+  position:absolute;
+  inset:-20% -10% auto auto;
+  width:min(760px,95vw);
+  height:min(760px,95vw);
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,248,236,.22) 0%,rgba(255,248,236,0) 68%);
+  pointer-events:none;
+}
+.kanca-arka-yazi{
+  position:absolute;
+  inset:auto 0 68px 0;
+  font-family:"Montserrat",sans-serif;
+  font-weight:900;
+  font-size:clamp(110px,22vw,290px);
+  line-height:.8;
+  letter-spacing:-.05em;
+  color:rgba(18,52,64,.09);
+  white-space:nowrap;
+  text-align:center;
+  pointer-events:none;
+  user-select:none;
+}
+.kanca-ic{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:32px;
+  padding-top:clamp(28px,5vw,60px);
+  padding-bottom:clamp(28px,4vw,52px);
+  align-items:center;
+  flex:1;
+  width:100%;
+}
+.kanca-rozet{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 16px;
+  border-radius:999px;
+  background:rgba(18,52,64,.16);
+  font:700 13px/1 "Onest",sans-serif;
+  letter-spacing:.01em;
+  margin-bottom:18px;
+  width:fit-content;
+  max-width:100%;
+}
+.kanca-rozet .nokta{
+  width:8px;height:8px;border-radius:50%;background:var(--krem);
+  box-shadow:0 0 0 4px rgba(255,248,236,.24);
+  flex:none;
+}
+.kanca-metin h1{
+  font-size:clamp(42px,11.6vw,116px);
+  color:var(--krem);
+  letter-spacing:-.045em;
+  line-height:.88;
+}
+.kanca-metin h1 span{display:block}
+.kanca-metin .marker{
+  font-size:clamp(38px,10vw,86px);
+  margin:10px 0 18px 2px;
+}
+.kanca-olgu{
+  font-weight:700;
+  font-size:clamp(17px,2vw,20px);
+  line-height:1.4;
+  max-width:34ch;
+  margin-bottom:28px;
+  color:rgba(255,248,236,.95);
+}
+.kanca-eylem{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:16px 22px;
+}
+
+/* hero: tepsi (pizza ve burger uçarak iner) + mutfak videosu kartı */
+.kanca-sahne{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:34px;
+  padding-top:6px;
+}
+.kanca-tepsi{
+  position:relative;
+  z-index:4;
+  width:min(88vw,360px);
+  transform:rotate(-4deg);
+  pointer-events:none;
+}
+.kanca-tepsi-ic{position:relative;will-change:transform}
+.kanca-tepsi-foto{width:100%;filter:drop-shadow(0 26px 30px rgba(18,52,64,.4))}
+.kanca-pizza{
+  position:absolute;
+  left:10.22%;
+  top:7.71%;
+  width:74.67%;
+  will-change:transform;
+}
+.kanca-un{
+  position:absolute;
+  opacity:0;
+  pointer-events:none;
+  will-change:transform,opacity;
+}
+.kanca-un-1{left:-6%;top:22%;width:62%}
+.kanca-un-2{left:44%;top:14%;width:66%}
+.kanca-un-3{left:-22%;top:34%;width:144%}
+.kanca-burger-yuzer{
+  position:absolute;
+  left:-7%;
+  bottom:-17%;
+  z-index:2;
+  width:47%;
+  will-change:transform;
+}
+.kanca-burger-foto{
+  position:relative;
+  width:100%;
+  filter:drop-shadow(0 22px 26px rgba(18,52,64,.45));
+  will-change:transform;
+}
+/* giriş başlamadan önce uçan iki ürün görünmez; betik gelmezse 3,5 sn sonra kendiliğinden açılır */
+.hareket:not(.hareket-acik) .kanca-pizza,
+.hareket:not(.hareket-acik) .kanca-burger-foto{opacity:0}
+
+.kanca-video-kutu{
+  position:relative;
+  width:min(72vw,300px);
+}
+.kanca-cerceve{
+  position:relative;
+  margin:0;
+  width:100%;
+  aspect-ratio:9/13;
+  border-radius:30px;
+  overflow:hidden;
+  border:7px solid var(--krem);
+  background:var(--lac);
+  box-shadow:0 32px 70px rgba(18,52,64,.35);
+  transform:rotate(2.2deg);
+}
+.kanca-cerceve video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.video-dur{
+  position:absolute;
+  top:14px;
+  right:14px;
+  z-index:5;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:38px;
+  padding:0 14px;
+  border-radius:999px;
+  border:1px solid rgba(255,248,236,.35);
+  background:rgba(18,52,64,.74);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+  color:var(--krem);
+  font:700 13px/1 "Onest",sans-serif;
+  cursor:pointer;
+}
+.video-dur:hover{background:var(--lac)}
+.kanca-damga-etiket{
+  position:absolute;
+  top:-18px;
+  left:-22px;
+  z-index:5;
+  background:var(--krem);
+  color:var(--lac);
+  padding:10px 14px;
+  border-radius:16px;
+  box-shadow:0 16px 32px rgba(18,52,64,.25);
+  transform:rotate(-4deg);
+  font:800 13px/1.25 "Montserrat",sans-serif;
+}
+.kanca-damga-etiket span{
+  display:block;
+  font:400 20px/1 "Caveat Brush",cursive;
+  color:var(--tur);
+  margin-top:2px;
+}
+
+@media(min-width:960px){
+  .kanca-ic{
+    grid-template-columns:1.18fr .82fr;
+    gap:48px;
+  }
+  .kanca-metin h1{font-size:clamp(76px,7.2vw,116px)}
+  .kanca-sahne{display:block;height:clamp(500px,62vh,580px);padding-top:0}
+  .kanca-video-kutu{position:absolute;right:0;top:0;width:min(74%,340px)}
+  .kanca-tepsi{position:absolute;left:-168px;bottom:-6px;width:450px;transform:rotate(-7deg)}
+  .kanca-damga-etiket{left:-40px;top:26px}
+}
+
+/* KİNETİK KAYAN ŞERİT (MARQUEE) */
+.serit{
+  position:relative;
+  z-index:3;
+  background:var(--lac);
+  color:var(--krem);
+  padding:15px 0;
+  width:100%;
+  max-width:100%;
+  overflow:hidden;
+  border-top:2px solid rgba(255,248,236,.12);
+}
+.serit-yol{
+  display:flex;
+  gap:36px;
+  width:max-content;
+  animation:seritAk 26s linear infinite;
+}
+.serit-yol span{
+  display:inline-flex;
+  align-items:center;
+  gap:16px;
+  font:800 15px/1 "Montserrat",sans-serif;
+  letter-spacing:-.01em;
+  white-space:nowrap;
+}
+.serit-yol .ayrac{
+  width:9px;height:9px;border-radius:2px;
+  background:var(--tur);
+  transform:rotate(45deg);
+  display:inline-block;
+}
+@keyframes seritAk{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+
+/* 2. ANATOMİ SAHNESİ ("BU BURGERİN İÇİNDE NE VAR?" - BIGGER BURGERS / ALL STAR STİLİ) */
+.sahne-yigin{
+  position:relative;
+  padding:clamp(72px,9vw,132px) 0;
+  background:var(--krem);
+  overflow:hidden;
+}
+.yigin-bas{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:20px;
+  margin-bottom:clamp(32px,5vw,56px);
+}
+.yigin-bas h2{font-size:clamp(40px,7vw,82px)}
+.yigin-bas .marker{font-size:clamp(36px,5.5vw,58px);margin-top:6px}
+.yigin-sec{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.yigin-hap{
+  min-height:46px;
+  padding:0 20px;
+  border-radius:999px;
+  border:2px solid rgba(18,52,64,.16);
+  background:transparent;
+  color:var(--lac);
+  font:800 14px/1 "Montserrat",sans-serif;
+  cursor:pointer;
+  transition:all .28s var(--ease);
+}
+.yigin-hap:hover{border-color:var(--tur);color:var(--tur)}
+.yigin-hap[aria-pressed="true"]{
+  background:var(--lac);
+  border-color:var(--lac);
+  color:var(--krem);
+  box-shadow:0 10px 24px rgba(18,52,64,.18);
+}
+
+.yigin-sahne{
+  position:relative;
+  background:var(--krem2);
+  border-radius:36px;
+  padding:clamp(28px,5vw,56px);
+  display:grid;
+  gap:28px;
+  align-items:center;
+  overflow:hidden;
+  border:1px solid rgba(18,52,64,.08);
+}
+.yigin-sahne::before{
+  content:attr(data-arka);
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-family:"Montserrat",sans-serif;
+  font-weight:900;
+  font-size:clamp(76px,15vw,210px);
+  letter-spacing:-.05em;
+  line-height:.85;
+  color:rgba(18,52,64,.045);
+  white-space:nowrap;
+  pointer-events:none;
+  user-select:none;
+}
+.yigin-gorsel-kutu{
+  position:relative;
+  z-index:2;
+  display:grid;
+  place-items:center;
+  padding:16px 0;
+}
+.yigin-halo{
+  position:absolute;
+  width:min(74vw,380px);
+  height:min(74vw,380px);
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(236,101,2,.24) 0%,rgba(236,101,2,0) 70%);
+  pointer-events:none;
+}
+.yigin-foto{
+  position:relative;
+  z-index:2;
+  width:min(82vw,440px);
+  max-height:380px;
+  object-fit:contain;
+  filter:drop-shadow(0 30px 42px rgba(18,52,64,.26));
+  will-change:transform;
+}
+.yigin-katmanlar{
+  position:relative;
+  z-index:2;
+  display:grid;
+  gap:14px;
+}
+.katman-kart{
+  background:var(--krem);
+  border-radius:20px;
+  padding:18px 20px;
+  border:1px solid rgba(18,52,64,.08);
+  display:grid;
+  grid-template-columns:42px 1fr;
+  gap:14px;
+  align-items:start;
+  box-shadow:0 10px 26px rgba(18,52,64,.05);
+  transition:transform .3s var(--ease),border-color .3s ease;
+}
+.katman-kart:hover{transform:translateX(6px);border-color:var(--tur)}
+.katman-no{
+  width:42px;
+  height:42px;
+  border-radius:14px;
+  background:var(--tur);
+  color:var(--krem);
+  font:900 15px/1 "Montserrat",sans-serif;
+  display:grid;
+  place-items:center;
+}
+.katman-kart h3{font-size:19px;line-height:1.15;letter-spacing:-.02em;margin-bottom:4px}
+.katman-kart p{font-size:15px;color:rgba(18,52,64,.78);line-height:1.45}
+
+@media(min-width:960px){
+  .yigin-sahne{
+    grid-template-columns:1.05fr .95fr;
+    gap:48px;
+    min-height:540px;
+  }
+  .yigin-foto{width:min(100%,480px);max-height:430px}
+}
+
+/* 3. RENK DEĞİŞTİREN İMZA VİTRİN (M5 — BIGGER BURGERS & ENERGY CAN STİLİ) */
+.sahne-vitrin{
+  position:relative;
+  background:var(--vitrin-bg);
+  color:var(--vitrin-metin);
+  padding:clamp(72px,9vw,124px) 0;
+  transition:background-color .65s var(--ease),color .45s ease;
+  overflow:hidden;
+}
+.vitrin-ic{position:relative;z-index:2}
+.vitrin-ust{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:18px;
+  margin-bottom:36px;
+}
+.vitrin-ust h2{font-size:clamp(40px,7vw,84px)}
+.vitrin-ust .marker{font-size:clamp(34px,5vw,56px);margin-top:6px;opacity:.92}
+.vitrin-sayac{
+  font:900 clamp(22px,3vw,34px)/1 "Montserrat",sans-serif;
+  letter-spacing:-.03em;
+  opacity:.85;
+}
+
+.vitrin-sahne{
+  position:relative;
+  display:grid;
+  gap:32px;
+  align-items:center;
+  min-height:clamp(420px,54vh,520px);
+}
+.vitrin-dev-yazi{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-family:"Montserrat",sans-serif;
+  font-weight:900;
+  font-size:clamp(72px,15vw,200px);
+  letter-spacing:-.05em;
+  line-height:.86;
+  opacity:.11;
+  white-space:nowrap;
+  pointer-events:none;
+  user-select:none;
+}
+.vitrin-gorsel{
+  position:relative;
+  z-index:2;
+  display:grid;
+  place-items:center;
+  perspective:900px;
+}
+.vitrin-daire{
+  position:absolute;
+  width:min(76vw,410px);
+  height:min(76vw,410px);
+  border-radius:50%;
+  background:rgba(255,248,236,.14);
+  border:2px dashed rgba(255,248,236,.28);
+  animation:yavasDon 38s linear infinite;
+}
+@keyframes yavasDon{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+.vitrin-img{
+  position:relative;
+  z-index:2;
+  width:min(82vw,460px);
+  max-height:390px;
+  object-fit:contain;
+  filter:drop-shadow(0 36px 46px rgba(0,0,0,.36));
+  will-change:transform;
+}
+.vitrin-bilgi{
+  position:relative;
+  z-index:2;
+  max-width:480px;
+}
+.vitrin-etiket{
+  display:inline-flex;
+  padding:8px 16px;
+  border-radius:999px;
+  background:rgba(255,248,236,.16);
+  font:800 13px/1 "Montserrat",sans-serif;
+  margin-bottom:16px;
+}
+.vitrin-bilgi h3{
+  font-size:clamp(36px,5.2vw,64px);
+  line-height:.92;
+  margin-bottom:16px;
+}
+.vitrin-aciklama{
+  font-size:clamp(16px,1.8vw,19px);
+  line-height:1.55;
+  opacity:.92;
+  margin-bottom:28px;
+}
+.vitrin-seciciler{
+  margin-top:clamp(34px,5vw,52px);
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.vitrin-dugme{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  min-height:52px;
+  padding:6px 18px 6px 8px;
+  border-radius:999px;
+  border:2px solid rgba(255,248,236,.28);
+  background:rgba(255,248,236,.08);
+  color:inherit;
+  font:800 14px/1 "Montserrat",sans-serif;
+  cursor:pointer;
+  transition:all .3s var(--ease);
+}
+.vitrin-dugme img{
+  width:38px;
+  height:38px;
+  object-fit:contain;
+  border-radius:50%;
+  background:rgba(255,248,236,.15);
+  padding:3px;
+}
+.vitrin-dugme:hover{
+  background:rgba(255,248,236,.2);
+  transform:translateY(-2px);
+}
+.vitrin-dugme[aria-pressed="true"]{
+  background:var(--krem);
+  color:var(--lac);
+  border-color:var(--krem);
+  box-shadow:0 14px 30px rgba(0,0,0,.22);
+}
+
+@media(min-width:960px){
+  .vitrin-sahne{
+    grid-template-columns:1.1fr .9fr;
+    gap:48px;
+  }
+  .vitrin-img{width:min(100%,510px);max-height:430px}
+}
+
+/* 4. "48 SAAT. ACELE YOK." MUTFAK SİNEMA RAYI (DARK EDITORIAL) */
+.sahne-mutfak{
+  position:relative;
+  background:var(--komur);
+  color:var(--krem);
+  padding:clamp(76px,9vw,132px) 0;
+  overflow:hidden;
+}
+.mutfak-ust{
+  display:grid;
+  gap:24px;
+  align-items:end;
+  margin-bottom:clamp(36px,5vw,64px);
+}
+.mutfak-48{
+  display:flex;
+  align-items:baseline;
+  gap:18px;
+  flex-wrap:wrap;
+}
+.mutfak-48 .dev-sayi{
+  font-family:"Montserrat",sans-serif;
+  font-weight:900;
+  font-size:clamp(88px,16vw,184px);
+  line-height:.78;
+  letter-spacing:-.06em;
+  color:var(--tur);
+}
+.mutfak-48-yan h2{font-size:clamp(36px,6vw,68px)}
+.mutfak-48-yan .marker{font-size:clamp(32px,4.5vw,52px);margin-top:6px}
+.mutfak-aciklama{
+  max-width:44ch;
+  font-size:18px;
+  color:rgba(255,248,236,.8);
+}
+@media(min-width:900px){
+  .mutfak-ust{grid-template-columns:1.2fr .8fr;gap:40px}
+}
+
+.mutfak-ray{
+  display:grid;
+  grid-auto-flow:column;
+  grid-auto-columns:minmax(250px,76vw);
+  gap:20px;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  padding-bottom:18px;
+  scrollbar-color:var(--tur) var(--komur2);
+}
+@media(min-width:960px){
+  .mutfak-ray{
+    grid-auto-flow:unset;
+    grid-template-columns:repeat(5,1fr);
+    overflow:visible;
+    gap:18px;
+  }
+}
+.mutfak-kart{
+  scroll-snap-align:start;
+  background:var(--komur2);
+  border-radius:24px;
+  overflow:hidden;
+  border:1px solid rgba(255,248,236,.08);
+  transition:transform .4s var(--ease),border-color .3s ease;
+}
+.mutfak-kart:hover{transform:translateY(-8px);border-color:rgba(236,101,2,.55)}
+.mutfak-kart-medya{
+  position:relative;
+  aspect-ratio:4/5;
+  overflow:hidden;
+}
+.mutfak-kart-medya img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .7s var(--ease);
+}
+.mutfak-kart:hover .mutfak-kart-medya img{transform:scale(1.07)}
+.mutfak-adim{
+  position:absolute;
+  top:12px;
+  left:12px;
+  padding:6px 12px;
+  border-radius:999px;
+  background:rgba(20,18,16,.76);
+  -webkit-backdrop-filter:blur(6px);
+  backdrop-filter:blur(6px);
+  color:var(--tur);
+  font:900 13px/1 "Montserrat",sans-serif;
+}
+.mutfak-kart-yazi{padding:18px 18px 20px}
+.mutfak-kart-yazi h3{font-size:20px;letter-spacing:-.02em;margin-bottom:6px;color:var(--krem)}
+.mutfak-kart-yazi p{font-size:14px;color:rgba(255,248,236,.72);line-height:1.45}
+
+/* 5. MENÜ ÖZETİ & KATEGORİ ŞERİDİ */
+.sahne-menu-ozet{
+  padding:clamp(72px,8vw,112px) 0;
+  background:var(--krem);
+}
+.menu-kutu{
+  background:var(--lac);
+  color:var(--krem);
+  border-radius:36px;
+  padding:clamp(32px,5vw,64px);
+  display:grid;
+  gap:32px;
+  position:relative;
+  overflow:hidden;
+}
+.menu-kutu::after{
+  content:"45";
+  position:absolute;
+  right:-12px;
+  bottom:-36px;
+  font-family:"Montserrat",sans-serif;
+  font-weight:900;
+  font-size:clamp(140px,22vw,280px);
+  line-height:.8;
+  color:rgba(255,248,236,.05);
+  pointer-events:none;
+}
+.menu-kutu h2{font-size:clamp(36px,6vw,68px);max-width:14ch}
+.menu-kutu .marker{font-size:clamp(32px,4.5vw,48px);margin-top:8px}
+.kat-izgara{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:12px;
+  position:relative;
+  z-index:2;
+}
+.kat-bag{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:18px 20px;
+  border-radius:20px;
+  background:rgba(255,248,236,.07);
+  border:1px solid rgba(255,248,236,.12);
+  text-decoration:none;
+  font:800 16px/1.2 "Montserrat",sans-serif;
+  transition:background-color .25s ease,transform .3s var(--ease),border-color .25s ease;
+}
+.kat-bag:hover{
+  background:var(--tur);
+  border-color:var(--tur);
+  transform:translateY(-3px);
+}
+.kat-bag span.ok{font-size:18px;opacity:.75}
+.menu-kutu-alt{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  position:relative;
+  z-index:2;
+}
+.menu-kutu-alt p{color:rgba(255,248,236,.8);max-width:40ch}
+
+/* 6. KONUM & HARİTA */
+.sahne-konum{
+  padding:clamp(56px,7vw,96px) 0 clamp(76px,9vw,120px);
+  background:var(--krem2);
+}
+.konum-grid{
+  display:grid;
+  gap:32px;
+  align-items:stretch;
+}
+@media(min-width:900px){
+  .konum-grid{grid-template-columns:1fr 1.05fr;gap:48px}
+}
+.konum-metin h2{font-size:clamp(38px,6vw,70px);margin-bottom:14px}
+.konum-metin .alt-bas{font-weight:700;font-size:18px;color:var(--tur-yazi);margin-bottom:18px}
+.konum-metin address{font-style:normal;font-size:18px;font-weight:700;margin-bottom:22px}
+.saat{
+  display:grid;
+  gap:10px;
+  padding:18px 0;
+  border-top:2px solid rgba(18,52,64,.12);
+  border-bottom:2px solid rgba(18,52,64,.12);
+  margin:0 0 26px;
+}
+.saat div{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.saat dt{font-weight:700}
+.saat dd{margin:0;color:rgba(18,52,64,.82)}
+.harita{
+  border-radius:28px;
+  overflow:hidden;
+  background:var(--lac);
+  color:var(--krem);
+  min-height:340px;
+  display:grid;
+  place-items:center;
+  position:relative;
+  box-shadow:0 24px 48px rgba(18,52,64,.16);
+}
+.harita iframe{width:100%;height:100%;min-height:360px;border:0;display:block}
+.harita-on{
+  text-align:center;
+  padding:32px;
+  display:grid;
+  gap:16px;
+  justify-items:center;
+}
+.harita-on .ucgen{width:46px;height:42px;color:var(--tur)}
+
+/* INSTAGRAM BANDI */
+.sahne-ig{
+  background:var(--yes);
+  color:var(--krem);
+  text-align:center;
+  padding:clamp(56px,7vw,92px) 0;
+}
+.sahne-ig .marker{font-size:clamp(34px,5vw,54px);margin-bottom:8px}
+.ig-ad{
+  display:block;
+  font:900 clamp(36px,7.5vw,92px)/.96 "Montserrat",sans-serif;
+  letter-spacing:-.04em;
+  text-decoration:none;
+  margin-bottom:16px;
+  transition:transform .3s var(--ease);
+}
+.ig-ad:hover{transform:scale(1.03)}
+
+/* ALT BİLGİ */
+.alt{
+  background:var(--komur);
+  color:var(--krem);
+  padding:48px 0;
+}
+.alt .ic{
+  display:grid;
+  gap:28px;
+}
+@media(min-width:860px){
+  .alt .ic{grid-template-columns:1fr 1.3fr auto;align-items:center}
+}
+.alt .alt-logo{
+  display:block;
+  height:58px;
+  width:auto;
+  margin-bottom:14px;
+}
+@media(min-width:860px){
+  .alt .alt-logo{height:72px}
+}
+.alt .slogan{font:800 15px/1.2 "Montserrat",sans-serif;color:var(--tur)}
+.alt .unvan{font-size:13px;color:rgba(255,248,236,.6);margin-top:6px}
+.alt ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px 24px;font-weight:700}
+.alt ul a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:4px 2px}
+.alt ul a:hover{color:var(--tur)}
+
+/* MENÜ SAYFASI */
+.menu-ust{
+  background:var(--tur);
+  color:var(--krem);
+  padding:clamp(44px,6vw,72px) 0;
+}
+.menu-ust h1{font-size:clamp(48px,10vw,96px)}
+.menu-ust .marker{font-size:clamp(36px,6vw,58px);margin-top:8px}
+.menu-ust .olgu{margin-top:14px;font-weight:700;opacity:.92}
+
+.arac{
+  position:sticky;
+  top:68px;
+  z-index:30;
+  background:rgba(255,248,236,.94);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(18,52,64,.1);
+  padding:14px 0;
+}
+.arac .ic{display:grid;gap:12px}
+.ara input{
+  width:100%;
+  min-height:48px;
+  padding:0 18px;
+  border-radius:999px;
+  border:2px solid rgba(18,52,64,.55);
+  background:#fff;
+  color:var(--lac);
+  font:600 16px/1 "Onest",sans-serif;
+}
+.ara input:focus{outline:none;border-color:var(--tur)}
+.cip{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding-bottom:4px;
+  scrollbar-width:none;
+}
+.cip::-webkit-scrollbar{display:none}
+.cip a{
+  flex:none;
+  padding:10px 16px;
+  border-radius:999px;
+  background:var(--krem2);
+  text-decoration:none;
+  font:800 13px/1 "Montserrat",sans-serif;
+  transition:background-color .2s ease,color .2s ease;
+}
+.cip a:hover,.cip a.secili{background:var(--lac);color:var(--krem)}
+
+#liste{padding-top:32px;padding-bottom:72px}
+.mkat{margin-bottom:52px;scroll-margin-top:190px}
+.mkat-bas{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  margin-bottom:20px;
+  padding-bottom:16px;
+  border-bottom:3px solid var(--lac);
+}
+.mkat-bas img{
+  width:92px;
+  height:92px;
+  object-fit:contain;
+  border-radius:18px;
+  background:var(--krem2);
+  padding:6px;
+  flex:none;
+}
+.mkat-bas img.kare{object-fit:cover;padding:0}
+.mkat-bas h2{font-size:clamp(28px,5vw,44px);display:flex;align-items:center;gap:10px}
+.mkat-bas h2 .ucgen{color:var(--tur)}
+.mkat-bas p{color:rgba(18,52,64,.75);margin-top:4px;font-weight:600}
+.liste{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  gap:12px;
+}
+@media(min-width:860px){
+  .liste{grid-template-columns:repeat(2,1fr);gap:14px}
+}
+.liste li{
+  background:#fff;
+  border-radius:20px;
+  padding:20px;
+  border:1px solid rgba(18,52,64,.08);
+  transition:transform .25s var(--ease),border-color .25s ease;
+}
+.liste li:hover{transform:translateY(-2px);border-color:var(--tur)}
+.sat{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px}
+.sat h3{font-size:20px;line-height:1.15;letter-spacing:-.02em}
+.f{font:900 19px/1 "Montserrat",sans-serif;color:var(--tur-yazi);white-space:nowrap}
+.iki{display:flex;gap:12px;flex:none}
+.iki span{text-align:right}
+.iki small{display:block;font-size:11px;font-weight:700;color:rgba(18,52,64,.74)}
+.iki b{font:900 17px/1 "Montserrat",sans-serif;color:var(--tur-yazi)}
+.liste li>p{font-size:15px;color:rgba(18,52,64,.8);line-height:1.45}
+.liste li .ek{margin-top:8px;font-size:13px;color:var(--yes);font-weight:700}
+.yok{text-align:center;padding:40px 0;font-weight:700;font-size:18px}
+.menu-not{margin-top:24px;padding:18px 20px;border-radius:18px;background:var(--krem2);font-size:14px;color:rgba(18,52,64,.82);line-height:1.5}
+
+/* MENÜ ÜRÜN KARELERİ (son site, 19 Kas): 19 ürünün gerçek karesi, Codex ışığı + yerel renk (ders 5.130) */
+.liste{align-items:start}
+.liste li.fotolu{padding:0;overflow:hidden}
+.liste li.fotolu .uf{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--krem2)}
+.liste li.fotolu .kutu{padding:18px 20px 20px}
+@media(min-width:560px) and (max-width:859px){
+  .liste li.fotolu{display:grid;grid-template-columns:42% 1fr;align-items:center}
+  .liste li.fotolu .uf{height:100%}
+}
+/* AJANS MASASI (19 Kas, 00_SENTEZ A6–A9) */
+.cip a{min-height:44px;display:inline-flex;align-items:center}
+.mkat{scroll-margin-top:204px}
+.ara input:focus-visible{outline:3px solid var(--lac);outline-offset:2px}
+/* fotosuz satırlar: kart değil, bistro menü satırı (sanat yönetmeni) */
+.liste li:not(.fotolu){background:transparent;border:0;border-bottom:1px solid rgba(18,52,64,.12);border-radius:0;padding:14px 2px;box-shadow:none}
+.liste li:not(.fotolu):hover{transform:none;border-color:var(--tur)}
+.liste li:not(.fotolu) .sat{margin-bottom:0;align-items:baseline}
+.liste li:not(.fotolu) .sat h3{font-size:18px;flex:0 1 auto}
+.liste li:not(.fotolu) .sat::after{content:"";order:1;flex:1 1 24px;min-width:16px;border-bottom:2px dotted rgba(18,52,64,.28);transform:translateY(-4px)}
+.liste li:not(.fotolu) .sat .f,.liste li:not(.fotolu) .sat .iki{order:2}
+.liste li:not(.fotolu)>p{margin-top:4px}
+.liste .f,.iki b{font-variant-numeric:tabular-nums}
+@media(min-width:860px){
+  .liste{column-gap:48px}
+  .liste li:last-child:nth-child(odd){grid-column:1/-1}
+}
+.mkat:not(:has(.fotolu)){background:var(--krem2);padding:28px clamp(16px,3vw,32px) 8px;border-radius:24px}
+.mkat:not(:has(img)) .mkat-bas h2{border-left:6px solid var(--tur);padding-left:14px}
+/* fotolu kartlar eşit boy */
+.liste{align-items:stretch}
+.liste li.fotolu{display:flex;flex-direction:column}
+.liste li.fotolu .kutu{flex:1}
+@media(min-width:560px) and (max-width:859px){.liste li.fotolu{display:grid}}
+/* karma kategori (Cajun, setler): masaüstünde kart solda, yazılı satırlar sağda alt alta; boş sütun kalmaz */
+@media(min-width:860px){
+  .mkat:has(.fotolu):has(li:not(.fotolu)) .liste{grid-auto-flow:row dense;align-items:start}
+  .mkat:has(.fotolu):has(li:not(.fotolu)) .liste li.fotolu{grid-column:1;grid-row:span 4}
+  .mkat:has(.fotolu):has(li:not(.fotolu)) .liste li:not(.fotolu){grid-column:2}
+}
+/* menü hero'su sıkı: ilk ekranda ürün ve ilk fiyat görünsün (A9 + 22 Kas rapor) */
+.menu-ust{padding:clamp(24px,3.5vw,40px) 0}
+.menu-ust .olgu{display:inline-block;margin-top:10px;padding:7px 14px;border-radius:999px;background:var(--lac);color:var(--krem);opacity:1;font-size:14px}
+@media(max-width:600px){
+  .ust .ic{min-height:58px}
+  .arac{top:58px;padding:8px 0}
+  .arac .ic{gap:8px}
+  .ara input{min-height:44px;font-size:15px}
+  .menu-ust{padding:16px 0}
+  .menu-ust h1{font-size:38px}
+  .menu-ust .marker{font-size:26px;margin-top:4px}
+  .menu-ust .olgu{margin-top:8px;padding:6px 12px;font-size:13px}
+  #liste{padding-top:18px}
+  .mkat-bas{margin-bottom:14px;padding-bottom:10px}
+}
+/* kontrast (SITE-OTURUMUNA.md §2): küçük turuncu yazıda #B34A00 (5,10:1 krem, 4,60:1 krem2) */
+.sahne-yigin .m-tur,.sahne-menu-ozet .m-tur{color:var(--tur-yazi)}
+.liste li .ek{color:#007A33}
+.iki b{font-size:19px}
+.iki small{font-size:12px}
+
+/* KARE DİZİSİ SAHNELERİ: kurulum (lacivert) ve damga (kömür) */
+.sahne-dizi{
+  position:relative;
+  padding:clamp(64px,8vw,112px) 0;
+  overflow:hidden;
+}
+.sahne-kur{background:var(--lac);color:var(--krem)}
+.sahne-damga{background:var(--komur);color:var(--krem)}
+.dizi-ic{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:22px;
+  width:100%;
+}
+.dizi-bas h2{font-size:clamp(34px,8.8vw,76px)}
+.dizi-bas .marker{font-size:clamp(28px,5vw,46px);margin-top:8px}
+.dizi-gorsel{position:relative;justify-self:center;width:min(100%,640px)}
+.sahne-damga .dizi-gorsel{width:min(100%,420px)}
+.dizi{
+  position:relative;
+  overflow:hidden;
+  border-radius:28px;
+  border:6px solid var(--krem);
+  background:var(--komur2);
+  box-shadow:0 30px 70px rgba(0,0,0,.4);
+  will-change:transform;
+}
+.dizi-yatay{aspect-ratio:4/3}
+.dizi-dik{aspect-ratio:3/4}
+.dizi-afis{width:100%;height:100%;object-fit:cover}
+.dizi-tuval{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.dizi-hazir .dizi-tuval{opacity:1}
+.dizi-rozet{
+  position:absolute;
+  top:-15px;
+  left:14px;
+  z-index:3;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin:0;
+  padding:8px 14px;
+  border-radius:999px;
+  background:var(--krem);
+  color:var(--lac);
+  font:800 13px/1 "Montserrat",sans-serif;
+  box-shadow:0 12px 26px rgba(0,0,0,.3);
+  transform:rotate(-3deg);
+}
+.dizi-rozet .nokta{width:8px;height:8px;border-radius:50%;background:var(--tur)}
+
+/* kurulum: malzeme listesi */
+.kur-cubuk{display:none;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
+.kur-cubuk i{height:5px;border-radius:99px;background:rgba(255,248,236,.2);transition:background .35s var(--ease)}
+.kur-liste{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.kur-asama{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.kur-no{
+  display:grid;
+  place-items:center;
+  width:46px;
+  height:46px;
+  border-radius:14px;
+  background:var(--tur);
+  color:var(--krem);
+  font:900 16px/1 "Montserrat",sans-serif;
+  transition:background .35s var(--ease),color .35s var(--ease);
+}
+.kur-yazi{transform-origin:0 50%;transition:transform .55s var(--ease),opacity .45s var(--ease)}
+.kur-yazi h3{font-size:clamp(22px,2.4vw,30px);line-height:1}
+.kur-yazi p{margin:5px 0 0;font-size:15px;line-height:1.35;color:rgba(255,248,236,.78)}
+.kur-eylem{margin-top:22px}
+
+/* damga: söz yığını ve mühür */
+.damga-sozler{display:grid;gap:10px}
+.damga-soz{
+  margin:0;
+  font-family:"Montserrat",system-ui,sans-serif;
+  font-weight:900;
+  letter-spacing:-.04em;
+  line-height:.92;
+  font-size:clamp(34px,8.6vw,76px);
+}
+.damga-soz .vurgu{color:var(--tur)}
+p.damga-soz{font-size:clamp(24px,4.4vw,40px);color:rgba(255,248,236,.72)}
+.damga-not{margin:0;max-width:34ch;font-size:17px;color:rgba(255,248,236,.78)}
+.damga-muhur{
+  position:absolute;
+  right:-10px;
+  bottom:14px;
+  z-index:3;
+  display:grid;
+  place-items:center;
+  width:30%;
+  aspect-ratio:1;
+  border-radius:50%;
+  background:var(--krem);
+  box-shadow:0 18px 36px rgba(0,0,0,.42);
+  transform:rotate(-10deg);
+  will-change:transform,opacity;
+}
+.damga-muhur img{width:64%}
+.damga-halka{position:absolute;inset:-4px;border-radius:50%;border:3px solid var(--tur);opacity:0}
+
+/* canlı kip: betik sahneyi sabitler, kaydırma kareyi sürer */
+.sahne-dizi.canli{
+  min-height:100svh;
+  padding:84px 0 22px;
+  display:flex;
+  align-items:center;
+}
+.sahne-dizi.canli .dizi-ic{gap:14px}
+.sahne-dizi.canli .dizi-bas{padding-bottom:14px}
+.sahne-kur.canli .dizi-gorsel{width:min(100%,max(210px,calc((100svh - 420px) * 1.333)))}
+.sahne-damga.canli .dizi-gorsel{width:min(100%,calc((100svh - 300px) * .75))}
+.sahne-dizi.canli .dizi-bas .marker{font-size:26px;margin-top:4px}
+.sahne-kur.canli .kur-cubuk{display:grid}
+.sahne-kur[data-aktif="0"] .kur-cubuk i:nth-child(-n+1),
+.sahne-kur[data-aktif="1"] .kur-cubuk i:nth-child(-n+2),
+.sahne-kur[data-aktif="2"] .kur-cubuk i:nth-child(-n+3),
+.sahne-kur[data-aktif="3"] .kur-cubuk i{background:var(--tur)}
+/* telefonda tek hücre: yalnız o anki malzeme görünür */
+.sahne-kur.canli .kur-liste{gap:0}
+.sahne-kur.canli .kur-asama{grid-area:1/1;opacity:0;transform:translateY(14px);transition:opacity .4s var(--ease),transform .5s var(--ease)}
+.sahne-kur.canli .kur-asama.aktif{opacity:1;transform:none}
+.sahne-kur.canli .kur-asama.gecti{transform:translateY(-12px)}
+.sahne-kur.canli .kur-eylem{margin-top:12px}
+.sahne-damga.canli .damga-sozler{gap:0}
+.sahne-damga.canli .damga-soz{grid-area:1/1;align-self:end;opacity:0;transform:translateY(18px);transition:opacity .4s var(--ease),transform .55s var(--ease)}
+.sahne-damga.canli p.damga-soz{font-size:clamp(34px,8.6vw,76px);color:var(--krem)}
+.sahne-damga.canli .damga-soz.aktif{opacity:1;transform:none}
+.sahne-damga.canli .damga-soz.gecti{transform:translateY(-16px)}
+
+@media(min-width:800px){
+  .dizi-ic{
+    grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);
+    grid-template-areas:"bas gorsel" "alt gorsel";
+    column-gap:clamp(32px,5vw,72px);
+    row-gap:26px;
+    align-items:center;
+  }
+  .dizi-bas{grid-area:bas;align-self:end}
+  .dizi-alt{grid-area:alt;align-self:start}
+  .dizi-gorsel{grid-area:gorsel;width:100%}
+  .sahne-damga .dizi-ic{
+    grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+    grid-template-areas:"gorsel bas" "gorsel alt";
+  }
+  .sahne-damga .dizi-gorsel{width:min(100%,500px)}
+  .sahne-kur .dizi-ic{grid-template-columns:minmax(0,.74fr) minmax(0,1.26fr);column-gap:clamp(28px,4vw,56px)}
+  .dizi-bas h2{font-size:clamp(46px,5.4vw,80px)}
+  .sahne-dizi.canli{padding:92px 0 28px}
+  .sahne-dizi.canli .dizi-ic{row-gap:22px}
+  .sahne-dizi.canli .dizi-bas{padding-bottom:0}
+  .sahne-dizi.canli .dizi-bas .marker{font-size:clamp(30px,3.2vw,44px)}
+  .sahne-kur.canli .dizi-gorsel{width:min(100%,calc((100svh - 190px) * 1.333))}
+  .sahne-damga.canli .dizi-gorsel{width:min(100%,500px,calc((100svh - 190px) * .75))}
+  /* masaüstünde liste açık durur: gelen malzeme büyür, geçen küçülür, sıradaki görünmez */
+  .sahne-kur.canli .kur-cubuk{display:none}
+  .sahne-kur.canli .kur-liste{gap:12px}
+  .sahne-kur.canli .kur-asama{grid-area:auto;opacity:1;transform:none}
+  .sahne-kur.canli .kur-asama .kur-yazi{opacity:0;transform:translateX(-10px) scale(.8)}
+  .sahne-kur.canli .kur-asama .kur-no{background:rgba(255,248,236,.1);color:rgba(255,248,236,.45)}
+  .sahne-kur.canli .kur-asama.aktif .kur-yazi{opacity:1;transform:none}
+  .sahne-kur.canli .kur-asama.aktif .kur-no{background:var(--tur);color:var(--krem)}
+  .sahne-kur.canli .kur-asama.gecti{transform:none}
+  .sahne-kur.canli .kur-asama.gecti .kur-yazi{opacity:.5;transform:scale(.8)}
+  .sahne-kur.canli .kur-asama.gecti .kur-no{background:rgba(236,101,2,.45);color:var(--krem)}
+  .sahne-kur.canli .kur-eylem{margin-top:20px}
+  .damga-muhur{right:auto;left:-26px;bottom:-22px;width:34%}
+  .sahne-damga.canli .damga-soz{align-self:end}
+}
+
+.yok-eylem{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
+/* HAREKET AZALTMA (WCAG) */
+@media(prefers-reduced-motion:reduce){
+  .serit-yol,.vitrin-daire{animation:none}
+  *{scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+
+/* Ürün fotoğrafı aynı kalır. Seçim, fotoğrafın çevresindeki alanı yakınlaştırır. */
+.yigin-gorsel-kutu { overflow: hidden; }
+.yigin-foto { scale: 1; transition: scale .32s ease; }
+.malzeme-yakin .yigin-foto { scale: 1.17; }
+.malzeme-dugme {
+  min-height: 44px;
+  padding: .3rem .5rem;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: .5rem;
+}
+.malzeme-dugme[aria-pressed="true"] { background: #123440; color: #fff8ec; }
+.malzeme-dugme:focus-visible { outline: 2px solid #123440; outline-offset: 3px; }
+.malzeme-durum { grid-column: 1 / -1; font-weight: 800; color: #123440; }
+@media (prefers-reduced-motion: reduce) {
+  .yigin-foto { transition: none; }
+}
