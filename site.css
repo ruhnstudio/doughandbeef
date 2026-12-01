@@ -861,7 +861,7 @@ p{margin:0}
 }
 .saat div{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .saat dt{font-weight:700}
-.saat dd{margin:0;color:rgba(18,52,64,.82)}
+.saat dd{margin:0 0 0 auto;text-align:right;color:rgba(18,52,64,.82)}
 .harita{
   border-radius:28px;
   overflow:hidden;
@@ -925,6 +925,7 @@ p{margin:0}
 }
 .alt .slogan{font:800 15px/1.2 "Montserrat",sans-serif;color:var(--tur)}
 .alt .unvan{font-size:13px;color:rgba(255,248,236,.6);margin-top:6px}
+.alt .alt-saat{font-size:15px;color:rgba(255,248,236,.72);margin-top:6px}
 .alt ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px 24px;font-weight:700}
 .alt ul a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:4px 2px}
 .alt ul a:hover{color:var(--tur)}
