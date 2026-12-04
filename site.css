@@ -1073,7 +1073,7 @@ p{margin:0}
   .mkat:has(.fotolu):has(li:not(.fotolu)) .liste li.fotolu{grid-column:1;grid-row:span 4}
   .mkat:has(.fotolu):has(li:not(.fotolu)) .liste li:not(.fotolu){grid-column:2}
 }
-/* menü hero'su sıkı: ilk ekranda ürün ve ilk fiyat görünsün (A9 + 22 Kas rapor) */
+/* menü hero'su sıkı: ilk ekranda ürün görünsün (A9 + 22 Kas rapor) */
 .menu-ust{padding:clamp(24px,3.5vw,40px) 0}
 .menu-ust .olgu{display:inline-block;margin-top:10px;padding:7px 14px;border-radius:999px;background:var(--lac);color:var(--krem);opacity:1;font-size:14px}
 @media(max-width:600px){
@@ -1352,3 +1352,5 @@ p.damga-soz{font-size:clamp(24px,4.4vw,40px);color:rgba(255,248,236,.72)}
 
 /* 30 Kas foto master: yeni tepsi (hero-tepsi) üstünde pizzanın yeri, margherita karesinden ölçüldü */
 .kanca-pizza{left:15.18%;top:12.57%;width:68.64%}
+/* 3 Ara · fiyat geri geldi: koyu satırda krem */
+.liste li.sinirsiz-kalem .sat .f{color:var(--krem)}
